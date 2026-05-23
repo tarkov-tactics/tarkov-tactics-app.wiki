@@ -33,6 +33,8 @@
 
 Tarkov-Tactics is a companion app for Escape from Tarkov (EFT) players. The app analyzes the player's current progression and generates a concrete, actionable raid plan before each raid — tailored to a defined long-term goal (Goal) and the player's current mood (Vibe).
 
+**Project Scope**: This is a hobby project focused on technical exploration and personal use. External API dependencies are known and accepted risks. The project does not aim for commercial viability or competitive market positioning.
+
 **Core USP vs. existing tools:**
 
 - TarkovTracker and RatScanner provide excellent progress data and item priorities, but no raid planning
@@ -138,7 +140,7 @@ The central data source for all static game information. Public, no authenticati
 
 #### tarkov-weapon-optimizer (MIT)
 
-- **Repo:** [github.com/AhaiMk01/tarkov-weapon-optimizer](https://github.com/AhaiMk01/tarkov-weapon-optimizer) — v2.3.0, April 2026, 57 stars
+- **Repo:** [github.com/AhaiMk01/tarkov-weapon-optimizer](https://github.com/AhaiMk01/tarkov-weapon-optimizer) — actively maintained, latest release v0.2.2
 - **Stack:** React + TypeScript + Vite, HiGHS Linear Programming Solver via WebAssembly — fully client-side
 - **Functionality:** Optimizes weapons by ergo, recoil, and price with configurable constraints (budget, min ergo, max recoil). Data source: tarkov.dev GraphQL
 - **For us:** Fork + URL parameter extension (`?weapon=ak74&budget=50000&traderLevel=3`). Alternative: embed WASM solver directly in the app as an npm package.
@@ -264,8 +266,8 @@ The prestige system has expanded multiple times since launch and is actively bei
 | Requirement | Prestige 1 | Prestige 2 | Prestige 3 | Prestige 4 | Prestige 5 | Prestige 6 |
 |-------------|------------|------------|------------|------------|------------|------------|
 | PMC Level | 25 | 30 | 35 | 40 | 47 | 47 |
-| Required Quest | New Beginning P1 | New Beginning P2 | New Beginning P3 | New Beginning P4 | New Beginning P5 | New Beginning P6 |
-| Additional Quests | — | Complete Tour | Complete Tour, Falling Skies | Complete Tour, Ticket from Tarkov | Collector, Complete Tour, They Are Already Here, Ticket from Tarkov | Collector, The Ticket |
+| Required Quest | New Beginning (Prestige 1) | New Beginning (Prestige 2) | New Beginning (Prestige 3) | New Beginning (Prestige 4) | New Beginning (Prestige 5) | New Beginning (Prestige 6) |
+| Additional Quests | — | Complete Tour | Complete Tour, Complete Falling Skies | Complete Tour, Obtain the Ticket from Tarkov | Collector, Complete Tour, Complete They Are Already Here, Obtain the Ticket from Tarkov | Collector, Complete The Ticket |
 | Strength | — | 10 | 10 | 15 | 20 | 20 |
 | Endurance | — | 10 | 10 | 15 | 20 | 20 |
 | Charisma | — | 7 | 7 | 12 | 20 | 20 |
@@ -273,7 +275,6 @@ The prestige system has expanded multiple times since launch and is actively bei
 | Security | Level 2 | Level 2 | Level 2 | Level 2 | Level 3 | Level 3 |
 | Rest Space | Level 2 | Level 2 | Level 2 | Level 2 | Level 3 | Level 3 |
 | Roubles in Stash | 10,000,000 | 15,000,000 | 15,000,000 | 15,000,000 | 20,000,000 | 20,000,000 |
-| Skill Transfer on Reset | — | — | — | — | 15% (TBD) | 20% (TBD) |
 
 > **Note:** Prestige requirements are patch-volatile — BSG has rebalanced them multiple times and has announced further changes, including PvE integration. The app requires a clear update mechanism for this static data after each relevant patch. The wiki is the sole authoritative source; do not adopt assumptions from third-party sources.
 
@@ -308,7 +309,7 @@ Expected impact: would close the largest data gaps (skill levels, key ownership,
 
 ### 7.4 Open Architecture Decisions
 
-15. **TarkovTracker legacy .io API:** Do not use. Use the new .org API (Supabase-based) exclusively. Verify backward compatibility of token logic.
+15. **API Choice - TarkovTracker.org only:** This project exclusively uses the TarkovTracker.org API (Nuxt 4 + Supabase rewrite). The legacy TarkovTracker.io API is not considered. All references to "TarkovTracker API" in this document refer to the .org version.
 16. **Deployment model:** Web app (React/Nuxt) vs. Electron desktop app. Electron enables direct local file access (Blitz.gg integration). Web app is simpler to deploy.
 17. **Data persistence:** Player-specific data (skill levels, manually tracked values) stored locally (localStorage / Electron Store) or in own backend DB?
 18. **Prestige data update mechanism:** Static JSON file in repo (manually maintained from wiki) or dynamically scraped from the EFT wiki? Define wipe update process and prestige rebalancing process. **Wiki ([escapefromtarkov.fandom.com/wiki/Prestige](https://escapefromtarkov.fandom.com/wiki/Prestige)) is always the authoritative source.**
@@ -325,7 +326,8 @@ The following features are deliberately not being built — they already exist a
 - **Live flea market tracker:** tarkov.dev provides prices. No own price database.
 - **TarkovTracker fork:** Do not fork. Use as a data provider only.
 - **Memory reads / cheat proximity:** No in-game memory reads. Log files only (TarkovMonitor pattern) and external APIs.
-- **PvE mode:** Currently out-of-scope. BSG is working on PvE prestige integration; can be evaluated in a post-MVP phase.
+- **PvE mode:** Out-of-scope for this hobby project.
+- **Monetization features:** Not applicable for this hobby project.
 
 ---
 
@@ -333,6 +335,7 @@ The following features are deliberately not being built — they already exist a
 
 | Version | Date | Changes |
 |---------|------|---------|
+| v1.3 | May 2026 | Updated prestige requirements table with current data, clarified TarkovTracker.org API decision, corrected tarkov-weapon-optimizer version info, added hobby project scope clarification |
 | v1.2 | May 2026 | Translated to English, reformatted for GitHub |
 | v1.1 | May 2026 | Prestige table updated to 6 levels (source: wiki), level requirements corrected (25–47 per level), rouble requirements corrected, tarkov-weapon-optimizer corrected to v2.3.0/57 stars, RatScanner PR directly linked, wipe/prestige state management concept added, PvE explicitly documented as out-of-scope |
 | v1.0 | May 2026 | Initial version |
